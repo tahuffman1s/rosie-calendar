@@ -135,18 +135,18 @@ device or against iCloud, Fastmail, Nextcloud or any other real provider. Screen
 sample data in `sim/data`, scripts in `sim/*.txt`; the account screens are rendered by
 `tests/ui_render.rs` against the fake server, see `sim/README.md`):
 
-![month](../../docs/screenshots/calendar-month.png)
-![week](../../docs/screenshots/calendar-week.png)
-![day](../../docs/screenshots/calendar-day.png)
-![editor](../../docs/screenshots/calendar-editor.png)
-![reminder](../../docs/screenshots/calendar-reminder.png)
-![delete](../../docs/screenshots/calendar-delete.png)
-![agenda](../../docs/screenshots/calendar-agenda.png)
-![accounts](../../docs/screenshots/calendar-accounts.png)
-![add account](../../docs/screenshots/calendar-add-account-http.png)
-![add account error](../../docs/screenshots/calendar-add-account-error.png)
-![editor with calendar](../../docs/screenshots/calendar-editor-calendar-row.png)
-![read-only](../../docs/screenshots/calendar-detail-read-only.png)
+![month](docs/screenshots/calendar-month.png)
+![week](docs/screenshots/calendar-week.png)
+![day](docs/screenshots/calendar-day.png)
+![editor](docs/screenshots/calendar-editor.png)
+![reminder](docs/screenshots/calendar-reminder.png)
+![delete](docs/screenshots/calendar-delete.png)
+![agenda](docs/screenshots/calendar-agenda.png)
+![accounts](docs/screenshots/calendar-accounts.png)
+![add account](docs/screenshots/calendar-add-account-http.png)
+![add account error](docs/screenshots/calendar-add-account-error.png)
+![editor with calendar](docs/screenshots/calendar-editor-calendar-row.png)
+![read-only](docs/screenshots/calendar-detail-read-only.png)
 
 Regenerate: copy `sim/data/*.ics` to `$ROSIE_SIM_ROOT/eros/calendar`, then
 `ROSIE_PLATFORM=sim ROSIE_SIM_ROOT=... ROSIE_SIM_SCRIPT=sim/month.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-calendar`
@@ -187,3 +187,10 @@ Regenerate: copy `sim/data/*.ics` to `$ROSIE_SIM_ROOT/eros/calendar`, then
 `ReminderState`), `store` (directory CRUD), `tz` (device zone, TZID resolution, VTIMEZONE),
 `caldav` (HTTP, discovery, accounts and secrets, per-calendar cache and outbox, sync, the
 background `CalDav` service). The UI is `ui/`; it only maps these models to widgets.
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.
