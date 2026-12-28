@@ -1,6 +1,6 @@
 [package]
 name = "rosie-calendar"
-version = "0.3.6"
+version = "0.3.7"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/tahuffman1s/rosie-calendar"
@@ -13,7 +13,7 @@ name = "calendar"
 path = "src/main.rs"
 
 [dependencies]
-rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "c18d6b656720" }
+rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "ef282de03305" }
 # CalDAV client (see src/caldav/): same HTTP/TLS stack as rosie-update.
 ureq = { version = "2", default-features = false, features = ["tls"] }
 url = "2"
